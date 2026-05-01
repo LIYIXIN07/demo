@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统管理后台 - 演示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        .sidebar-gradient { background: linear-gradient(180deg, #2c3e50 0%, #000000 100%); }
+    </style>
+</head>
+<body class="bg-gray-100">
+<div id="app" class="flex min-h-screen">
+    <aside class="w-64 sidebar-gradient text-white flex-shrink-0">
+        <div class="p-6 text-2xl font-bold border-b border-gray-700">
+            系统控制台
+        </div>
+        <nav class="mt-6">
+            <a href="#" class="block py-3 px-6 bg-blue-600 border-l-4 border-white">数据概览</a>
+            <a href="#" class="block py-3 px-6 hover:bg-gray-700 transition">算法监控</a>
+            <a href="#" class="block py-3 px-6 hover:bg-gray-700 transition">API 接口管理</a>
+            <a href="#" class="block py-3 px-6 hover:bg-gray-700 transition">系统设置</a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 flex flex-col">
+        <header class="h-16 bg-white shadow flex items-center justify-between px-8">
+            <span class="text-gray-600">当前角色：管理员</span>
+            <div class="flex items-center space-x-4">
+                <span class="text-sm font-medium">唐相芳</span>
+                <div class="w-8 h-8 rounded-full bg-blue-500"></div>
+            </div>
+        </header>
+
+        <section class="p-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-green-500">
+                    <h3 class="text-gray-400 text-sm font-bold uppercase">实时并发量</h3>
+                    <p class="text-3xl font-semibold">{{ stats.concurrency }} req/s</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-blue-500">
+                    <h3 class="text-gray-400 text-sm font-bold uppercase">AI 响应耗时</h3>
+                    <p class="text-3xl font-semibold">{{ stats.responseTime }} ms</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-purple-500">
+                    <h3 class="text-gray-400 text-sm font-bold uppercase">数据库负载</h3>
+                    <p class="text-3xl font-semibold">{{ stats.dbLoad }}%</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h2 class="text-xl font-bold mb-4 text-gray-700">接口联调监控 (RESTful API)</h2>
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 border-b">
+                    <tr>
+                        <th class="px-4 py-3">模块名称</th>
+                        <th class="px-4 py-3">API 路径</th>
+                        <th class="px-4 py-3">当前状态</th>
+                    </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                    <tr v-for="api in apiList" :key="api.id" class="hover:bg-gray-50 transition">
+                        <td class="px-4 py-3">{{ api.name }}</td>
+                        <td class="px-4 py-3 font-mono text-xs text-blue-600">{{ api.path }}</td>
+                        <td class="px-4 py-3">
+                            <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">健康</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    const { createApp, ref } = Vue;
+    createApp({
+        setup() {
+            const stats = ref({
+                concurrency: 128,
+                responseTime: 45,
+                dbLoad: 12
+            });
+
+            const apiList = ref([
+                { id: 1, name: '用户鉴权服务', path: '/api/v1/auth/login' },
+                { id: 2, name: 'RBF算法推理', path: '/api/v1/model/predict' },
+                { id: 3, name: '数据持久化服务', path: '/api/v1/db/persist' },
+                { id: 4, name: '文件存储管理', path: '/api/v1/oss/upload' }
+            ]);
+
+            return { stats, apiList };
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>

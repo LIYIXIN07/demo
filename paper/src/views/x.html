@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>AIGC个性化学习平台 - 完整ER图</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #fff;
+            padding: 20px;
+        }
+        .er-box {
+            width: 100%;
+            height: 2000px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+<div class="er-box">
+        <pre class="mermaid">
+erDiagram
+    %% ========== 用户权限模块 ==========
+    用户 {
+        user_id PK
+        username
+        password
+        real_name
+        role
+        phone
+        create_time
+    }
+    角色 {
+        role_id PK
+        role_name
+    }
+    权限 {
+        perm_id PK
+        perm_name
+        perm_key
+    }
+    用户角色 {
+        id PK
+        user_id FK
+        role_id FK
+    }
+    角色权限 {
+        id PK
+        role_id FK
+        perm_id FK
+    }
+
+    %% ========== 学习核心模块 ==========
+    学生 {
+        stu_id PK
+        user_id FK
+        grade
+        major
+    }
+    教师 {
+        tea_id PK
+        user_id FK
+        subject
+        intro
+    }
+    课程 {
+        course_id PK
+        tea_id FK
+        course_name
+        cover
+        info
+    }
+    章节 {
+        chapter_id PK
+        course_id FK
+        title
+        sort
+    }
+    学习任务 {
+        task_id PK
+        stu_id FK
+        course_id FK
+        title
+        content
+        status
+        create_time
+    }
+    学习记录 {
+        record_id PK
+        stu_id FK
+        course_id FK
+        chapter_id FK
+        learn_time
+        progress
+    }
+    成绩 {
+        score_id PK
+        stu_id FK
+        course_id FK
+        score
+        exam_time
+    }
+
+    %% ========== 教学资源模块 ==========
+    教学资源 {
+        res_id PK
+        course_id FK
+        title
+        type
+        url
+        upload_time
+    }
+    资源分类 {
+        cate_id PK
+        cate_name
+    }
+
+    %% ========== AIGC核心模块 ==========
+    AI模型 {
+        model_id PK
+        model_name
+        api_key
+        status
+    }
+    对话会话 {
+        session_id PK
+        stu_id FK
+        model_id FK
+        title
+        create_time
+    }
+    对话消息 {
+        msg_id PK
+        session_id FK
+        content
+        role
+        create_time
+    }
+    模型调用记录 {
+        log_id PK
+        stu_id FK
+        model_id FK
+        prompt
+        response
+        tokens
+        create_time
+    }
+
+    %% ========== 平台运营模块 ==========
+    公告 {
+        notice_id PK
+        tea_id FK
+        title
+        content
+        publish_time
+    }
+    公告类型 {
+        type_id PK
+        type_name
+    }
+
+    %% ========== 关系连线 ==========
+    用户 ||--o{ 学生 : 拥有
+    用户 ||--o{ 教师 : 拥有
+    用户 }|--|| 角色 : 属于
+    角色 }|--|{ 权限 : 包含
+
+    教师 ||--o{ 课程 : 发布
+    课程 ||--o{ 章节 : 包含
+    课程 ||--o{ 教学资源 : 包含
+    课程 ||--o{ 学习任务 : 拥有
+    课程 ||--o{ 成绩 : 包含
+
+    学生 ||--o{ 学习任务 : 接收
+    学生 ||--o{ 学习记录 : 产生
+    学生 ||--o{ 成绩 : 获得
+    学生 ||--o{ 对话会话 : 发起
+    学生 ||--o{ 模型调用记录 : 使用
+
+    对话会话 ||--o{ 对话消息 : 包含
+    AI模型 ||--o{ 对话会话 : 支撑
+    AI模型 ||--o{ 模型调用记录 : 调用
+
+    教师 ||--o{ 公告 : 发布
+    公告类型 ||--o{ 公告 : 分类
+    资源分类 ||--o{ 教学资源 : 分类
+        </pre>
+</div>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        er: {
+            useMaxWidth: true,
+            maxWidth: 3000,
+            maxHeight: 2000
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>系统总体E-R图 - 基于AIGC的个性化在线学习平台</title>
+  <style>
+    body {
+      background: white;
+      font-family: "SimSun", "Microsoft YaHei", serif;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .er-wrapper {
+      position: relative;
+      width: 1400px;
+      height: 900px;
+      border: 2px solid #000;
+      background: #fff;
+      overflow: hidden;
+    }
+    /* 实体样式-陈氏模型标准矩形 */
+    .entity {
+      position: absolute;
+      width: 120px;
+      height: 50px;
+      border: 2px solid #000;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size:14px;
+      z-index: 10;
+    }
+    /* 联系样式-陈氏模型标准菱形 */
+    .relation {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border: 2px solid #000;
+      background: #fff;
+      transform: rotate(45deg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+    .relation span {
+      transform: rotate(-45deg);
+      font-size: 12px;
+      text-align: center;
+      font-weight: bold;
+      width: 60px;
+    }
+    /* 基数标注-1/n规范 */
+    .label {
+      position: absolute;
+      font-size: 16px;
+      font-weight: bold;
+      color: #000;
+      z-index: 15;
+    }
+    /* 连接线-黑色实线 */
+    .line {
+      position:absolute;
+      background:#000;
+      z-index: 1;
+    }
+    /* 标题样式 */
+    h2 {
+      margin: 10px 0 20px 0;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .desc {
+      font-size: 14px;
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
+    /* 位置排布-全部修正 */
+    #ent-user      { left: 700px; top: 50px;  }
+    #ent-session   { left: 700px; top: 180px; }
+    #ent-message   { left: 700px; top: 310px; }
+    #ent-app       { left: 500px; top: 180px; }
+    #ent-mindmap   { left: 900px; top: 180px; }
+    #rel-start     { left: 715px; top: 110px; }
+    #rel-gen       { left: 715px; top: 240px; }
+    #rel-use       { left: 620px; top: 110px; }
+    #rel-create    { left: 820px; top: 110px; }
+
+    #ent-course    { left: 300px; top: 180px; }
+    #ent-section   { left: 300px; top: 310px; }
+    #ent-task      { left: 300px; top: 440px; }
+    #ent-res       { left: 100px; top: 180px; }
+    #ent-rescate   { left: 100px; top: 310px; }
+    #rel-learn     { left: 500px; top: 110px; }
+    #rel-has       { left: 315px; top: 240px; }
+    #rel-assign    { left: 315px; top: 370px; }
+    #rel-upload    { left: 200px; top: 110px; }
+    #rel-classify  { left: 115px; top: 240px; }
+
+    #ent-plan      { left: 900px; top: 310px; }
+    #ent-stat      { left: 500px; top: 310px; }
+    #ent-code      { left: 500px; top: 440px; }
+    #rel-custom    { left: 820px; top: 240px; }
+    #rel-generate  { left: 620px; top: 240px; }
+    #rel-run       { left: 515px; top: 370px; }
+
+    #ent-order     { left: 900px; top: 440px; }
+    #ent-package   { left: 1100px; top: 440px; }
+    #rel-buy       { left: 820px; top: 370px; }
+    #rel-include   { left: 1015px; top: 370px; }
+  </style>
+</head>
+<body>
+<h2>基于AIGC的个性化在线学习平台 总体E-R图（陈氏模型）</h2>
+<div class="er-wrapper">
+  <!-- 核心主实体：用户 -->
+  <div class="entity" id="ent-user">用户</div>
+
+  <!-- 第一组：AIGC核心模块 -->
+  <div class="entity" id="ent-session">AI会话记录</div>
+  <div class="entity" id="ent-message">AI消息明细</div>
+  <div class="entity" id="ent-app">应用工具</div>
+  <div class="entity" id="ent-mindmap">思维导图</div>
+  <div class="relation" id="rel-start"><span>发起对话</span></div>
+  <div class="relation" id="rel-gen"><span>产生消息</span></div>
+  <div class="relation" id="rel-use"><span>使用工具</span></div>
+  <div class="relation" id="rel-create"><span>生成导图</span></div>
+
+  <!-- 第二组：教学学习模块 -->
+  <div class="entity" id="ent-course">课程</div>
+  <div class="entity" id="ent-section">小节内容</div>
+  <div class="entity" id="ent-task">学习任务</div>
+  <div class="entity" id="ent-res">教学资源</div>
+  <div class="entity" id="ent-rescate">资源分类</div>
+  <div class="relation" id="rel-learn"><span>发布/选修</span></div>
+  <div class="relation" id="rel-has"><span>包含</span></div>
+  <div class="relation" id="rel-assign"><span>布置/接收</span></div>
+  <div class="relation" id="rel-upload"><span>上传/浏览</span></div>
+  <div class="relation" id="rel-classify"><span>分类</span></div>
+
+  <!-- 第三组：学习管理模块 -->
+  <div class="entity" id="ent-plan">个性化计划</div>
+  <div class="entity" id="ent-stat">学习统计</div>
+  <div class="entity" id="ent-code">代码运行记录</div>
+  <div class="relation" id="rel-custom"><span>定制</span></div>
+  <div class="relation" id="rel-generate"><span>生成统计</span></div>
+  <div class="relation" id="rel-run"><span>执行代码</span></div>
+
+  <!-- 第四组：运营付费模块 -->
+  <div class="entity" id="ent-order">订单</div>
+  <div class="entity" id="ent-package">套餐</div>
+  <div class="relation" id="rel-buy"><span>购买</span></div>
+  <div class="relation" id="rel-include"><span>包含</span></div>
+
+  <!-- 连接线 -->
+  <!-- 用户 - 中间关系 -->
+  <div class="line" style="width:2px;height:60px;left:760px;top:100px;"></div>
+  <div class="line" style="width:2px;height:60px;left:660px;top:100px;"></div>
+  <div class="line" style="width:2px;height:60px;left:860px;top:100px;"></div>
+  <div class="line" style="width:2px;height:60px;left:560px;top:100px;"></div>
+
+  <!-- AIGC模块内部连线 -->
+  <div class="line" style="width:2px;height:60px;left:760px;top:160px;"></div>
+  <div class="line" style="width:2px;height:60px;left:760px;top:280px;"></div>
+  <div class="line" style="width:2px;height:60px;left:660px;top:160px;"></div>
+  <div class="line" style="width:2px;height:60px;left:860px;top:160px;"></div>
+  <div class="line" style="width:2px;height:60px;left:660px;top:280px;"></div>
+  <div class="line" style="width:2px;height:60px;left:860px;top:280px;"></div>
+
+  <!-- 教学模块连线 -->
+  <div class="line" style="width:2px;height:60px;left:400px;top:100px;"></div>
+  <div class="line" style="width:2px;height:60px;left:360px;top:160px;"></div>
+  <div class="line" style="width:2px;height:60px;left:360px;top:280px;"></div>
+  <div class="line" style="width:2px;height:60px;left:360px;top:400px;"></div>
+  <div class="line" style="width:2px;height:60px;left:260px;top:100px;"></div>
+  <div class="line" style="width:2px;height:60px;left:160px;top:160px;"></div>
+  <div class="line" style="width:2px;height:60px;left:160px;top:280px;"></div>
+
+  <!-- 学习管理模块连线 -->
+  <div class="line" style="width:2px;height:60px;left:560px;top:280px;"></div>
+  <div class="line" style="width:2px;height:60px;left:560px;top:400px;"></div>
+  <div class="line" style="width:2px;height:60px;left:860px;top:280px;"></div>
+
+  <!-- 运营模块连线 -->
+  <div class="line" style="width:2px;height:60px;left:860px;top:400px;"></div>
+  <div class="line" style="width:2px;height:60px;left:1060px;top:400px;"></div>
+
+  <!-- 基数标注 -->
+  <div class="label" style="left:680px; top:60px;">1</div>
+  <div class="label" style="left:680px; top:190px;">n</div>
+  <div class="label" style="left:680px; top:320px;">n</div>
+  <div class="label" style="left:480px; top:190px;">n</div>
+  <div class="label" style="left:880px; top:190px;">n</div>
+  <div class="label" style="left:280px; top:190px;">n</div>
+  <div class="label" style="left:280px; top:320px;">1</div>
+  <div class="label" style="left:280px; top:450px;">n</div>
+  <div class="label" style="left:80px; top:190px;">n</div>
+  <div class="label" style="left:80px; top:320px;">1</div>
+  <div class="label" style="left:880px; top:320px;">n</div>
+  <div class="label" style="left:480px; top:320px;">n</div>
+  <div class="label" style="left:480px; top:450px;">n</div>
+  <div class="label" style="left:880px; top:450px;">n</div>
+  <div class="label" style="left:1080px; top:450px;">1</div>
+</div>
+<p class="desc">【说明】1. 矩形代表<strong>实体</strong>（对应论文19张数据库表），菱形代表<strong>联系</strong>，数字标注<strong>实体间数量关系</strong>（1=一对一，n=一对多）；<br>2. 实体与联系完全贴合论文4.2数据库设计章节的19个核心实体及表间关联关系。</p>
+</body>
+</html>

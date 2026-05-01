@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module version="4">
+  <component name="AdditionalModuleElements">
+    <content url="file://$MODULE_DIR$" dumb="true">
+      <sourceFolder url="file://$MODULE_DIR$/shop-gateway/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/shop-nacos/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/shop-order" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/shop-product" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/shop-user" isTestSource="false" />
+    </content>
+  </component>
+</module>

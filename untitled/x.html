@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>标准全量E-R图 - 毕业论文专用</title>
+  <style>
+    body {
+      background: white;
+      font-family: "Microsoft YaHei", serif;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .er-wrapper {
+      position: relative;
+      width: 1000px;
+      height: 750px;
+      border: 1px solid #000;
+      background: #fff;
+    }
+
+    /* 实体样式 矩形 */
+    .entity {
+      position: absolute;
+      width: 130px;
+      height: 55px;
+      border: 2px solid #000;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size:15px;
+      z-index: 10;
+    }
+
+    /* 联系样式 菱形 */
+    .relation {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border: 2px solid #000;
+      background: #fff;
+      transform: rotate(45deg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+    .relation span {
+      transform: rotate(-45deg);
+      font-size: 13px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    /* 连线基数标注 */
+    .label {
+      position: absolute;
+      font-size: 17px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    /* 布局更整齐、美观、不拥挤 */
+    #ent-user      { left: 435px; top: 35px;  }
+    #rel-start     { left: 460px; top: 130px; }
+    #ent-session   { left: 435px; top: 250px; }
+    #rel-gen       { left: 460px; top: 350px; }
+    #ent-message   { left: 435px; top: 470px; }
+
+    #rel-learn     { left: 230px; top: 70px;  }
+    #ent-course    { left: 60px;  top: 160px; }
+    #rel-has       { left: 100px; top: 280px; }
+    #ent-section   { left: 60px;  top: 400px; }
+
+    #rel-plan      { left: 690px; top: 70px;  }
+    #ent-plan      { left: 810px; top: 160px; }
+    #rel-map       { left: 690px; top: 240px; }
+    #ent-mindmap   { left: 810px; top: 340px; }
+
+    /* 连接线 */
+    .line {
+      position:absolute;
+      background:#000;
+      z-index:1;
+    }
+  </style>
+</head>
+<body>
+<h2>系统总体 E-R 图（陈氏模型规范）</h2>
+<div class="er-wrapper">
+  <div class="entity" id="ent-user">用户</div>
+  <div class="entity" id="ent-course">课程</div>
+  <div class="entity" id="ent-section">小节内容</div>
+  <div class="entity" id="ent-session">AI会话记录</div>
+  <div class="entity" id="ent-message">AI消息明细</div>
+  <div class="entity" id="ent-plan">个性化计划</div>
+  <div class="entity" id="ent-mindmap">思维导图</div>
+
+  <div class="relation" id="rel-learn"><span>发布/选修</span></div>
+  <div class="relation" id="rel-has"><span>包含</span></div>
+  <div class="relation" id="rel-start"><span>发起对话</span></div>
+  <div class="relation" id="rel-gen"><span>产生内容</span></div>
+  <div class="relation" id="rel-plan"><span>定制</span></div>
+  <div class="relation" id="rel-map"><span>自动生成</span></div>
+
+  <!-- 基数标注 1:n 规范 -->
+  <div class="label" style="left:410px; top:45px;">1</div>
+  <div class="label" style="left:410px; top:255px;">n</div>
+  <div class="label" style="left:410px; top:475px;">n</div>
+
+  <div class="label" style="left:40px; top:165px;">1</div>
+  <div class="label" style="left:40px; top:405px;">n</div>
+
+  <div class="label" style="left:850px; top:165px;">1</div>
+  <div class="label" style="left:850px; top:345px;">1</div>
+</div>
+
+<p style="font-size:15px; margin-top:15px;">【说明】矩形=实体，菱形=联系，数字表示实体间数量关系（1表示一个，n表示多个）。</p>
+</body>
+</html>
